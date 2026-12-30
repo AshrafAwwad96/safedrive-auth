@@ -1,0 +1,27 @@
+# Secrets: copy backend/.env.example to backend/.env and fill in your own values
+.env
+*.env
+!.env.example
+
+# .NET
+bin/
+obj/
+*.user
+.vs/
+TestResults/
+
+# Angular / Node
+node_modules/
+dist/
+.angular/
+coverage/
+
+# Editors and OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local helper scripts (not part of the project)
+_local/

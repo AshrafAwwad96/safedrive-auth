@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="SafeDriveAuth.Api/SafeDriveAuth.Api.csproj" />
+  <Project Path="SafeDriveAuth.Tests/SafeDriveAuth.Tests.csproj" />
+</Solution>
