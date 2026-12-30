@@ -1,0 +1,175 @@
+/*
+ * SafeDrive identity: the same colours, font (Inter) and shapes as the SafeDrive fleet app.
+ * Components use these variables, never raw colours.
+ */
+:root {
+  --sd-primary: #2563eb;
+  --sd-primary-hover: #1d4ed8;
+  --sd-primary-active: #1e40af;
+  --sd-primary-soft: #eff6ff;
+  --sd-primary-ring: #dbeafe;
+
+  --sd-bg: #f4f6fa;
+  --sd-surface: #ffffff;
+  --sd-surface-muted: #f8fafc;
+  --sd-border: #e5e7eb;
+  --sd-border-strong: #e2e8f0;
+  --sd-focus: #3b82f6;
+  --sd-navy: #0f1b33;
+  --sd-navy-card: #1a2742;
+
+  --sd-text: #0f172a;
+  --sd-text-muted: #64748b;
+  --sd-text-soft: #475569;
+  --sd-text-faint: #94a3b8;
+
+  --sd-success: #16a34a;
+  --sd-success-text: #15803d;
+  --sd-success-soft: #dcfce7;
+  --sd-warning-text: #b45309;
+  --sd-warning-soft: #fef3c7;
+  --sd-danger: #dc2626;
+  --sd-danger-text: #b91c1c;
+  --sd-danger-soft: #fee2e2;
+
+  --sd-radius: 10px;
+  --sd-radius-lg: 16px;
+  --sd-shadow: 0 1px 2px rgb(15 23 42 / 0.06), 0 8px 24px rgb(15 23 42 / 0.06);
+
+  --bs-body-font-family: 'Inter Variable', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --bs-body-color: var(--sd-text);
+  --bs-body-bg: var(--sd-bg);
+  --bs-primary: var(--sd-primary);
+  --bs-primary-rgb: 37, 99, 235;
+  --bs-link-color: var(--sd-primary);
+  --bs-link-color-rgb: 37, 99, 235;
+  --bs-link-hover-color: var(--sd-primary-hover);
+  --bs-border-radius: var(--sd-radius);
+}
+
+body {
+  font-family: var(--bs-body-font-family);
+  color: var(--sd-text);
+  background: var(--sd-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- One style for every form on every page */
+
+.form-label {
+  font-weight: 600;
+  font-size: 0.875rem;
+  margin-bottom: 0.375rem;
+}
+
+.form-label .optional {
+  font-weight: 400;
+  color: var(--sd-text-muted);
+}
+
+.form-control {
+  min-height: 46px;
+  border-color: var(--sd-border-strong);
+  border-radius: var(--sd-radius);
+  background: var(--sd-surface-muted);
+  font-size: 0.95rem;
+}
+
+.form-control:focus {
+  border-color: var(--sd-focus);
+  background: var(--sd-surface);
+  box-shadow: 0 0 0 4px var(--sd-primary-ring);
+}
+
+.form-control.is-invalid,
+.form-control.is-invalid:focus {
+  border-color: var(--sd-danger);
+  background-image: none;
+  padding-right: 0.75rem;
+}
+
+.form-control.is-invalid:focus {
+  box-shadow: 0 0 0 4px var(--sd-danger-soft);
+}
+
+.invalid-feedback {
+  display: block;
+  font-size: 0.8125rem;
+  color: var(--sd-danger-text);
+  margin-top: 0.375rem;
+}
+
+.form-text {
+  font-size: 0.8125rem;
+  color: var(--sd-text-muted);
+}
+
+.btn {
+  min-height: 46px;
+  border-radius: var(--sd-radius);
+  font-weight: 600;
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--sd-primary);
+  --bs-btn-border-color: var(--sd-primary);
+  --bs-btn-hover-bg: var(--sd-primary-hover);
+  --bs-btn-hover-border-color: var(--sd-primary-hover);
+  --bs-btn-active-bg: var(--sd-primary-active);
+  --bs-btn-active-border-color: var(--sd-primary-active);
+  --bs-btn-disabled-bg: var(--sd-primary);
+  --bs-btn-disabled-border-color: var(--sd-primary);
+}
+
+.btn-outline-secondary {
+  --bs-btn-color: var(--sd-text-soft);
+  --bs-btn-border-color: var(--sd-border-strong);
+  --bs-btn-hover-bg: var(--sd-surface-muted);
+  --bs-btn-hover-color: var(--sd-text);
+  --bs-btn-hover-border-color: var(--sd-text-faint);
+}
+
+/* Messages: success, error and information look the same on every page */
+.sd-alert {
+  display: flex;
+  gap: 0.625rem;
+  align-items: flex-start;
+  padding: 0.75rem 0.875rem;
+  border-radius: var(--sd-radius);
+  font-size: 0.875rem;
+  line-height: 1.45;
+  margin-bottom: 1.25rem;
+}
+
+.sd-alert svg {
+  flex: none;
+  margin-top: 1px;
+}
+
+.sd-alert-success {
+  background: var(--sd-success-soft);
+  color: var(--sd-success-text);
+}
+
+.sd-alert-error {
+  background: var(--sd-danger-soft);
+  color: var(--sd-danger-text);
+}
+
+.sd-alert-info {
+  background: var(--sd-primary-soft);
+  color: var(--sd-primary-active);
+}
+
+.visually-hidden-focusable:focus {
+  position: static !important;
+}
