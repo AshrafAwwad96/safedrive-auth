@@ -26,7 +26,7 @@ export class RegisterPage {
 
   protected readonly form = inject(FormBuilder).nonNullable.group(
     {
-      fullName: ['', [Validators.required, Validators.minLength(2), Validators.maxLength(100)]],
+      fullName: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(100)]],
       email: ['', [Validators.required, Validators.pattern(EMAIL_PATTERN), Validators.maxLength(256)]],
       phoneNumber: ['', [Validators.pattern(PHONE_PATTERN)]],
       password: [
