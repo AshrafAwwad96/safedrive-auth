@@ -1,0 +1,39 @@
+<div class="layout">
+  <aside class="hero" aria-hidden="true">
+    <div class="brand">
+      <span class="brand-mark"><img src="images/logo.svg" alt="" width="30" height="30" /></span>
+      <span class="brand-name">SafeDrive</span>
+    </div>
+
+    <div class="hero-body">
+      <h2>Safer drivers,<br /><span>smarter fleets.</span></h2>
+      <p>
+        Track every trip, score driving behaviour fairly and coach drivers before risk turns into an accident.
+      </p>
+      <ul>
+        <li>Trip scores and a 30-day driver score</li>
+        <li>Live alerts for high-severity events</li>
+        <li>Disputes and coaching, with evidence</li>
+      </ul>
+    </div>
+
+    <p class="hero-foot">SafeDrive · Fleet safety platform</p>
+  </aside>
+
+  <main class="content">
+    <div class="mobile-brand">
+      <span class="brand-mark"><img src="images/logo.svg" alt="" width="26" height="26" /></span>
+      <span class="brand-name">SafeDrive</span>
+    </div>
+
+    <section class="card-panel" [attr.aria-labelledby]="'page-title'">
+      <h1 id="page-title">{{ heading() }}</h1>
+      @if (subheading()) {
+      <p class="subheading">{{ subheading() }}</p>
+      }
+      <ng-content />
+    </section>
+
+    <ng-content select="[footer]" />
+  </main>
+</div>
