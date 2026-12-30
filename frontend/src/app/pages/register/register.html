@@ -1,0 +1,99 @@
+<app-auth-layout
+  heading="Create your account"
+  subheading="Join SafeDrive to follow your trips and driving score."
+>
+  @if (error(); as text) {
+  <app-notice kind="error">{{ text }}</app-notice>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <div class="mb-3">
+      <label class="form-label" for="fullName">Full name</label>
+      <input
+        id="fullName"
+        type="text"
+        class="form-control"
+        formControlName="fullName"
+        autocomplete="name"
+        placeholder="e.g. Ali Hassan"
+        [class.is-invalid]="!!message(form.controls.fullName, 'Full name')"
+        [attr.aria-invalid]="!!message(form.controls.fullName, 'Full name')"
+        [attr.aria-describedby]="message(form.controls.fullName, 'Full name') ? 'fullName-error' : null"
+      />
+      @if (message(form.controls.fullName, 'Full name'); as text) {
+      <div class="invalid-feedback" id="fullName-error">{{ text }}</div>
+      }
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label" for="email">Email</label>
+      <input
+        id="email"
+        type="email"
+        class="form-control"
+        formControlName="email"
+        autocomplete="email"
+        inputmode="email"
+        placeholder="you@company.com"
+        [class.is-invalid]="!!message(form.controls.email, 'Email')"
+        [attr.aria-invalid]="!!message(form.controls.email, 'Email')"
+        [attr.aria-describedby]="message(form.controls.email, 'Email') ? 'email-error' : null"
+      />
+      @if (message(form.controls.email, 'Email'); as text) {
+      <div class="invalid-feedback" id="email-error">{{ text }}</div>
+      }
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label" for="phoneNumber"
+        >Phone number <span class="optional">(optional)</span></label
+      >
+      <input
+        id="phoneNumber"
+        type="tel"
+        class="form-control"
+        formControlName="phoneNumber"
+        autocomplete="tel"
+        inputmode="tel"
+        placeholder="+962791234567"
+        [class.is-invalid]="!!message(form.controls.phoneNumber, 'Phone number')"
+        [attr.aria-invalid]="!!message(form.controls.phoneNumber, 'Phone number')"
+        [attr.aria-describedby]="message(form.controls.phoneNumber, 'Phone number') ? 'phone-error' : null"
+      />
+      @if (message(form.controls.phoneNumber, 'Phone number'); as text) {
+      <div class="invalid-feedback" id="phone-error">{{ text }}</div>
+      }
+    </div>
+
+    <div class="mb-3">
+      <app-password-field
+        inputId="password"
+        label="Password"
+        autocomplete="new-password"
+        [control]="form.controls.password"
+        [error]="message(form.controls.password, 'Password')"
+        [hint]="'At least ' + minLength + ' characters.'"
+      />
+    </div>
+
+    <div class="mb-4">
+      <app-password-field
+        inputId="confirmPassword"
+        label="Confirm password"
+        autocomplete="new-password"
+        [control]="form.controls.confirmPassword"
+        [error]="message(form.controls.confirmPassword, 'Confirm password')"
+      />
+    </div>
+
+    <button type="submit" class="btn btn-primary w-100" [disabled]="submitting()">
+      @if (submitting()) {
+      <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+      Creating account… } @else { Create account }
+    </button>
+  </form>
+
+  <p class="text-center text-secondary mt-4 mb-0">
+    Already have an account? <a routerLink="/login">Log in</a>
+  </p>
+</app-auth-layout>
