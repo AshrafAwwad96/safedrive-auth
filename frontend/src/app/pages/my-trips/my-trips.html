@@ -1,0 +1,94 @@
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-mark"><img src="images/logo.svg" alt="" width="24" height="24" /></span>
+      <span class="brand-name">SafeDrive</span>
+    </div>
+
+    <div class="account">
+      <span class="avatar" aria-hidden="true">{{ initials() }}</span>
+      <span class="account-text">
+        <span class="account-name">{{ auth.user()?.fullName }}</span>
+        <span class="account-email">{{ auth.user()?.email }}</span>
+      </span>
+      <button
+        type="button"
+        class="btn btn-outline-light btn-logout"
+        (click)="logout()"
+        [disabled]="loggingOut()"
+      >
+        @if (loggingOut()) {
+        <span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>
+        } Log out
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+  <div class="page-head">
+    <div>
+      <h1>Hello, {{ firstName() }}</h1>
+      <p>Here are your trips and how safely you drove on each one.</p>
+    </div>
+  </div>
+
+  @if (loading()) {
+  <div class="state" role="status">
+    <span class="spinner-border text-primary" aria-hidden="true"></span>
+    <span>Loading your trips…</span>
+  </div>
+  } @else if (error(); as text) {
+  <div class="state">
+    <p class="text-danger mb-3" role="alert">{{ text }}</p>
+    <button type="button" class="btn btn-primary" (click)="load()">Try again</button>
+  </div>
+  } @else if (trips(); as data) {
+  <section class="stats" aria-label="Summary">
+    <div class="stat">
+      <span class="stat-label">Trips</span>
+      <span class="stat-value">{{ data.totalCount }}</span>
+    </div>
+    <div class="stat">
+      <span class="stat-label">Distance</span>
+      <span class="stat-value">{{ data.totalDistanceKm | number: '1.0-1' }} <small>km</small></span>
+    </div>
+    <div class="stat">
+      <span class="stat-label">Average score</span>
+      <span class="stat-value">
+        @if (data.averageScore !== null) { {{ data.averageScore | number: '1.0-0' }} <small>/ 100</small>
+        } @else { – }
+      </span>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="trips-title">
+    <h2 id="trips-title">My trips</h2>
+
+    @if (data.items.length === 0) {
+    <p class="empty">No trips yet. Your completed trips will appear here.</p>
+    } @else {
+    <ul class="trip-list">
+      @for (trip of data.items; track trip.id) {
+      <li class="trip">
+        <div class="trip-main">
+          <span class="trip-date">{{ trip.startedAt | date: 'EEE d MMM y, HH:mm' }}</span>
+          <span class="trip-meta">
+            {{ trip.vehiclePlate }} · {{ trip.distanceKm | number: '1.0-1' }} km · {{ duration(trip.startedAt,
+            trip.endedAt) }} · {{ trip.eventCount }} {{ trip.eventCount === 1 ? 'event' : 'events' }}
+          </span>
+        </div>
+        <span
+          class="score"
+          [attr.data-band]="scoreBand(trip.score)"
+          [attr.aria-label]="'Score ' + trip.score"
+        >
+          {{ trip.score | number: '1.0-0' }}
+        </span>
+      </li>
+      }
+    </ul>
+    }
+  </section>
+  }
+</main>
